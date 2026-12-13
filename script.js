@@ -2,7 +2,7 @@
 var EMAIL = '';
 var PHONE = '+7 991 640-43-33';
 
-/* Фото, загруженные в корень репозитория. Когда файлы лежат в images/ под этими именами, эту таблицу можно удалить. */
+/* Фото и логотип, загруженные в корень репозитория. Когда файлы лежат в images/ под именами из index.html, этот блок можно удалить. */
 var PHOTOS = {
   'images/hall.jpg': 'image%20(1).jpg',
   'images/sofas.jpg': 'image%20(2).jpg',
@@ -11,6 +11,20 @@ var PHOTOS = {
 document.querySelectorAll('.frame img').forEach(function (img) {
   var key = img.getAttribute('src');
   if (PHOTOS[key]) img.setAttribute('src', PHOTOS[key]);
+});
+
+var hero = document.querySelector('.hero-photo img');
+if (hero) {
+  hero.setAttribute('src', 'XXXL.webp');
+  hero.setAttribute('alt', 'Ресторан «Аура»');
+  var heroCap = document.querySelector('.hero-photo figcaption');
+  if (heroCap) heroCap.textContent = 'Ресторан «Аура», Коммунарка. [подпись к фото уточнить]';
+}
+
+document.querySelectorAll('.logo img').forEach(function (img) {
+  img.setAttribute('src', 'S.webp');
+  img.setAttribute('alt', '');
+  img.hidden = false;
 });
 
 document.querySelectorAll('.frame img').forEach(function (img) {
@@ -23,7 +37,6 @@ document.querySelectorAll('.frame img').forEach(function (img) {
 
 document.querySelectorAll('.logo img').forEach(function (img) {
   function miss() { img.hidden = true; }
-  if (img.complete && img.naturalWidth === 0) miss();
   img.addEventListener('error', miss);
 });
 
