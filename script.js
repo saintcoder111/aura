@@ -4,6 +4,7 @@ var PHONE = '+7 991 640-43-33';
 
 /* Фото и логотип, загруженные в корень репозитория. Когда файлы лежат в images/ под именами из index.html, этот блок можно удалить. */
 var PHOTOS = {
+  'images/entrance.jpg': 'XXXL%20(1).webp',
   'images/hall.jpg': 'image%20(1).jpg',
   'images/sofas.jpg': 'image%20(2).jpg',
   'images/stone-wall.jpg': 'image%20(3).jpg'
@@ -18,7 +19,7 @@ if (hero) {
   hero.setAttribute('src', 'XXXL.webp');
   hero.setAttribute('alt', 'Ресторан «Аура»');
   var heroCap = document.querySelector('.hero-photo figcaption');
-  if (heroCap) heroCap.textContent = 'Ресторан «Аура», Коммунарка. [подпись к фото уточнить]';
+  if (heroCap) heroCap.textContent = 'Ресторан «Аура», Коммунарка.';
 }
 
 document.querySelectorAll('.logo img').forEach(function (img) {
