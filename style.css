@@ -45,6 +45,7 @@ figcaption{background:var(--panel);padding:14px 18px;font-size:14px;color:var(--
 .hero-photo .frame{background:var(--panel)}
 .hero-photo .frame img{width:100%;height:auto;max-height:80vh;object-fit:contain;aspect-ratio:auto}
 .hero-photo .frame.no-photo{--ar:16/9}
+#z1 .frame img{aspect-ratio:5/7;object-fit:cover;object-position:50% 50%}
 .led{height:2px;background:var(--led)}
 section{padding:64px 0;border-top:var(--rule)}
 .num{color:var(--muted);font-weight:500;font-size:15px;display:block;margin-bottom:6px}
