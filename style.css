@@ -32,8 +32,8 @@ h3{font-size:17px;line-height:1.35}
 p{margin:10px 0 0}
 .btn{background:var(--accent);color:#f3ece0;min-height:48px;padding:0 24px;border-radius:var(--r);border:0;font:500 15px var(--font);justify-content:center}
 .btn:hover{background:#9c3345;text-decoration:none}
-.sign{overflow:hidden;height:.62em;font-size:clamp(110px,27vw,300px);line-height:.8;font-weight:500;color:var(--panel);padding-top:.08em;margin-top:24px;user-select:none}
-.hero-info{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding:32px 0 48px}
+.sign{font-size:clamp(40px,8vw,72px);line-height:1.1;font-weight:500;color:var(--text);letter-spacing:.04em;padding:48px 0 0;margin:0;user-select:none}
+.hero-info{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding:20px 0 40px}
 .hero-info p{margin:0;color:var(--muted)}
 .frame{position:relative;background:var(--panel);border-radius:var(--R) var(--R) 0 0;overflow:hidden}
 .frame img{display:block;width:100%;height:auto}
