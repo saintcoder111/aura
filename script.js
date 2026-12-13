@@ -2,10 +2,23 @@
 var EMAIL = '';
 var PHONE = '+7 991 640-43-33';
 
+/* Фото, загруженные в корень репозитория. Когда файлы лежат в images/ под этими именами, эту таблицу можно удалить. */
+var PHOTOS = {
+  'images/hall.jpg': 'image%20(1).jpg',
+  'images/sofas.jpg': 'image%20(2).jpg',
+  'images/stone-wall.jpg': 'image%20(3).jpg'
+};
+document.querySelectorAll('.frame img').forEach(function (img) {
+  var key = img.getAttribute('src');
+  if (PHOTOS[key]) img.setAttribute('src', PHOTOS[key]);
+});
+
 document.querySelectorAll('.frame img').forEach(function (img) {
   function miss() { img.closest('.frame').classList.add('no-photo'); }
+  function ok() { img.closest('.frame').classList.remove('no-photo'); }
   if (img.complete && img.naturalWidth === 0) miss();
   img.addEventListener('error', miss);
+  img.addEventListener('load', ok);
 });
 
 document.querySelectorAll('.logo img').forEach(function (img) {
