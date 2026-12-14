@@ -65,9 +65,64 @@ if ('IntersectionObserver' in window && links.length) {
 
 var form = document.getElementById('book');
 var note = document.getElementById('book-note');
+
 if (form) {
+  /* Дата: текстовое поле дд.мм.гггг с маской и проверкой */
+  var dateInput = form.elements.date;
+  dateInput.type = 'text';
+  dateInput.placeholder = 'дд.мм.гггг';
+  dateInput.setAttribute('inputmode', 'numeric');
+  dateInput.setAttribute('maxlength', '10');
+  dateInput.setAttribute('autocomplete', 'off');
+
+  function checkDate() {
+    var v = dateInput.value;
+    var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v);
+    var msg = 'Введите дату в формате дд.мм.гггг';
+    if (m) {
+      var d = new Date(+m[3], +m[2] - 1, +m[1]);
+      var real = d.getFullYear() === +m[3] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[1];
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (!real) msg = 'Такой даты нет в календаре';
+      else if (d < today) msg = 'Дата не может быть в прошлом';
+      else msg = '';
+    }
+    dateInput.setCustomValidity(msg);
+  }
+  dateInput.addEventListener('input', function () {
+    var digits = dateInput.value.replace(/\D/g, '').slice(0, 8);
+    var out = digits;
+    if (digits.length > 4) out = digits.slice(0, 2) + '.' + digits.slice(2, 4) + '.' + digits.slice(4);
+    else if (digits.length > 2) out = digits.slice(0, 2) + '.' + digits.slice(2);
+    dateInput.value = out;
+    checkDate();
+  });
+  checkDate();
+
+  /* Время: 24-часовой список, шаг 30 минут, с 11:00 до 01:30 (ресторан работает до 02:00) */
+  var timeInput = form.elements.time;
+  var timeSel = document.createElement('select');
+  timeSel.name = 'time';
+  timeSel.required = true;
+  var first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'Выберите';
+  timeSel.appendChild(first);
+  for (var i = 0; i < 30; i++) {
+    var mins = (11 * 60 + i * 30) % (24 * 60);
+    var hh = ('0' + Math.floor(mins / 60)).slice(-2);
+    var mm = ('0' + (mins % 60)).slice(-2);
+    var o = document.createElement('option');
+    o.value = o.textContent = hh + ':' + mm;
+    timeSel.appendChild(o);
+  }
+  timeInput.parentNode.replaceChild(timeSel, timeInput);
+
+  var phoneNote = document.getElementById('book-note');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    checkDate();
     if (!form.reportValidity()) return;
     if (!EMAIL) {
       note.textContent = 'Онлайн-заявка пока не подключена. Забронируйте по телефону ' + PHONE + '.';
