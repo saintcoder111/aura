@@ -1,10 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap");
-@font-face{font-family:"Montserrat Local";src:url(fonts/Montserrat-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* Aura · тёплая тёмная тема, Montserrat, плоские цвета, без градиентов и теней, скругления 10-14px */
+@font-face{font-family:Montserrat;src:url("Montserrat-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
+/* Aura · тёплая тёмная тема, Montserrat (локально), плоские цвета, без градиентов и теней, скругления 10-14px */
 :root{
  --bg:#1a1816;--panel:#232019;--text:#dcd3c4;--muted:#a69d8e;--line:#2e2a24;
  --accent:#8a2a3a;--soft:#d8cfc0;--led:#f2d230;
- --font:Montserrat,"Montserrat Local",system-ui,sans-serif;--g:clamp(16px,3vw,32px);--rule:1px solid var(--line);
+ --font:Montserrat,system-ui,sans-serif;--g:clamp(16px,3vw,32px);--rule:1px solid var(--line);
  --r:10px;--R:14px
 }
 *{box-sizing:border-box}
