@@ -63,11 +63,28 @@ if ('IntersectionObserver' in window && links.length) {
   document.querySelectorAll('.zone').forEach(function (z) { io.observe(z); });
 }
 
+/* Политика в подвале */
+var foot = document.querySelector('.foot');
+if (foot) {
+  var pl = document.createElement('a');
+  pl.href = 'privacy.html';
+  pl.textContent = 'Политика обработки персональных данных';
+  pl.style.textDecoration = 'underline';
+  foot.appendChild(pl);
+}
+
 var form = document.getElementById('book');
 var note = document.getElementById('book-note');
 
 if (form) {
-  /* Дата: текстовое поле дд.мм.гггг с маской и проверкой */
+  /* Согласие на обработку ПДн: чекбокс перед кнопкой */
+  var consent = document.createElement('label');
+  consent.className = 'full consent';
+  consent.style.cssText = 'display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)';
+  consent.innerHTML = '<input type="checkbox" name="consent" required style="width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none"><span>Я даю <a href="privacy.html#consent" target="_blank" rel="noopener" style="display:inline;min-height:0;text-decoration:underline;color:var(--soft)">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html#policy" target="_blank" rel="noopener" style="display:inline;min-height:0;text-decoration:underline;color:var(--soft)">политикой обработки персональных данных</a></span>';
+  var submitBtn = form.querySelector('button[type=submit]');
+  form.insertBefore(consent, submitBtn);
+
   var dateInput = form.elements.date;
   dateInput.type = 'text';
   dateInput.placeholder = 'дд.мм.гггг';
@@ -100,7 +117,6 @@ if (form) {
   });
   checkDate();
 
-  /* Время: 24-часовой список, шаг 30 минут, с 11:00 до 01:30 (ресторан работает до 02:00) */
   var timeInput = form.elements.time;
   var timeSel = document.createElement('select');
   timeSel.name = 'time';
@@ -119,7 +135,6 @@ if (form) {
   }
   timeInput.parentNode.replaceChild(timeSel, timeInput);
 
-  var phoneNote = document.getElementById('book-note');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     checkDate();
@@ -129,7 +144,7 @@ if (form) {
       return;
     }
     var d = new FormData(form);
-    var body = ['Имя: ' + d.get('name'), 'Телефон: ' + d.get('phone'), 'Дата: ' + d.get('date'), 'Время: ' + d.get('time'), 'Гостей: ' + d.get('guests'), 'Зона: ' + d.get('zone'), 'Комментарий: ' + (d.get('comment') || '-')].join('\n');
+    var body = ['Имя: ' + d.get('name'), 'Телефон: ' + d.get('phone'), 'Дата: ' + d.get('date'), 'Время: ' + d.get('time'), 'Гостей: ' + d.get('guests'), 'Зона: ' + d.get('zone'), 'Комментарий: ' + (d.get('comment') || '-'), 'Согласие на обработку ПДн: да, ' + new Date().toLocaleString('ru-RU')].join('\n');
     location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Бронь стола: ' + d.get('date') + ' ' + d.get('time')) + '&body=' + encodeURIComponent(body);
     note.textContent = 'Открылась почтовая программа с готовым письмом. Заявка уйдёт, когда вы отправите письмо.';
   });
